@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>燃え尽きるまで — 燃え方の確認ページ（段階0）</title>
+<style>
+  :root { --bg: #0e0c0b; --panel: #1a1614; --line: #2e2723; --ink: #f1e9e0; --quiet: #a99b8f; --ember: #ff8a3a; --gold: #ffd28a; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 12px 12px 40px; }
+  h1 { font: 600 17px/1.3 "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; margin: 4px 0 2px; letter-spacing: .08em; }
+  .sub { color: var(--quiet); font-size: 12px; margin-bottom: 10px; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; align-items: center; }
+  select, button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+  select { flex: 1 1 auto; min-width: 0; }
+  button { cursor: pointer; }
+  button.main { background: var(--ember); color: #1a0d05; border-color: var(--ember); font-weight: 600; flex: 1; }
+  button.on { border-color: var(--gold); color: var(--gold); }
+  #goal { color: var(--gold); font-size: 13px; margin: 8px 0 2px; }
+  #ind { color: var(--quiet); font-size: 12px; }
+  canvas#log { display: block; margin: 10px auto; background: #070605; border-radius: 10px; touch-action: none; }
+  canvas#chart { display: block; background: var(--panel); border-radius: 8px; }
+  #read { font-size: 13px; margin: 8px 0; font-variant-numeric: tabular-nums; }
+  #result { min-height: 1.5em; color: var(--gold); font-weight: 600; }
+  details { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 8px; }
+  summary { cursor: pointer; color: var(--quiet); }
+  .knob { display: grid; grid-template-columns: 1fr 120px 56px; gap: 8px; align-items: center; font-size: 12px; margin: 4px 0; }
+  .knob output { text-align: right; color: var(--gold); font-variant-numeric: tabular-nums; }
+  #msg { color: var(--quiet); font-size: 11px; word-break: break-all; }
+  .legend { color: var(--quiet); font-size: 11px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<main>
+  <h1>燃え尽きるまで　燃え方の確認ページ</h1>
+  <div class="sub">段階0の途中報告。真上から見た計算そのものを表示しています（絵や演出はまだありません）。</div>
+  <div class="row"><select id="stage"></select></div>
+  <div class="row">
+    <select id="tpl"></select>
+    <select id="rot"><option value="0">回転 0°</option><option value="1">15°</option><option value="2">30°</option><option value="3">45°</option></select>
+  </div>
+  <div class="row">
+    <select id="depth"><option value="0">深さ 浅い</option><option value="1" selected>深さ 標準</option><option value="2">深さ 深い</option></select>
+    <select id="width"><option value="2" selected>刃 標準（2マス）</option><option value="1">刃 細い（1マス）</option></select>
+  </div>
+  <div id="goal"></div>
+  <div id="ind"></div>
+  <canvas id="log"></canvas>
+  <div class="row">
+    <button id="go" class="main">燃やす</button>
+    <button id="fuigo">ふいご</button>
+    <button id="again">最初から</button>
+  </div>
+  <div class="row">
+    <button data-speed="1" class="on">1倍</button><button data-speed="2">2倍</button><button data-speed="5">5倍</button><button data-speed="20">20倍</button>
+    <span style="flex:1"></span>
+    <button data-view="heat" class="on">温度</button><button data-view="oxy">透視</button><button data-view="base">台座</button>
+  </div>
+  <div id="read"></div>
+  <div id="result"></div>
+  <canvas id="chart"></canvas>
+  <div class="legend">線：火力（灰色の破線は前回）。印：▲ぐらつき ● 崩壊 × 鎮火 ★ 達成 ↑ ふいご。赤い輪郭は安定度1.6未満（濃い赤は1.3未満）。<br>透視：酸素が足りないマスを青で示します。台座：切り込みの下に残した部分の燃え残り（明るいほど残っている）。</div>
+  <details>
+    <summary>定数のつまみ（調整用）</summary>
+    <div id="knobs"></div>
+    <div class="row"><button id="reset">初期値に戻す</button><button id="export">値をコピー</button></div>
+    <div id="msg"></div>
+  </details>
+</main>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

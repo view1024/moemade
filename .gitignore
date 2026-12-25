@@ -1,0 +1,6 @@
+node_modules/
+out/
+dist/
+__pycache__/
+*.log
+燃え尽きるまで_*.html
