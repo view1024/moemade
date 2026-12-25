@@ -340,6 +340,8 @@ export function createView(log, def) {
     if (st.slot0 && st.slot0[i]) return true;
     const H = st.hgt;
     for (const n of [i - 1, i + 1, i - N, i + N]) if (kind[n] === KIND.OUT || (H && H[n] < 0.999 && kind[n] !== KIND.SLOT)) return true;
+    // 修正⑱：穴の輪が広がりきったら、燃え抜けた溝はすべて穴にする（輪のゆらぎで外周の近くだけ残ると、縁が宙に浮く）
+    if (bh.r >= C + 8) return true;
     const dx = i % N + 0.5 - C, dy = ((i / N) | 0) + 0.5 - C, a = Math.atan2(dy, dx);
     return Math.sqrt(dx * dx + dy * dy) < bh.r * (1 + 0.25 * Math.sin(3 * a + bh.ph[0]) + 0.12 * Math.sin(7 * a + bh.ph[1]));
   }

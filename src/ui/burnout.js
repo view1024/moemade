@@ -189,6 +189,13 @@ export function createBurnout(o) {
       H[i] = Math.max(tgt[i], H[i] - rate[i] * dt * (0.4 + Math.random() * 1.2));
       if (H[i] > tgt[i] + 0.01) left++;
     }
+    // 修正⑱：すり鉢の縁は、内側のとなりより0.12までしか高く残さない（段差の側面は描かないので、奥の縁が宙に浮いて見えないように）。縁は内側を追って崩れていく
+    for (let i = 0; i < N * N; i++) {
+      if (!log.inside[i]) continue;
+      let m = 1;
+      for (const n of [i - 1, i + 1, i - N, i + N]) if (log.inside[n] && H[n] < m) m = H[n];
+      if (H[i] > m + 0.12) H[i] = Math.max(tgt[i], m + 0.12);
+    }
     // ところどころで一気に崩れる
     stump.cool -= dt;
     if (stump.cool <= 0 && left) {
